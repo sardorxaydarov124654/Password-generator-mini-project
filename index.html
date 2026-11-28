@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureGen — Modern Password Generator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Main Dashboard Card -->
+    <main class="generator-card">
+      <header class="card-header">
+        <h1>Password Generator</h1>
+        <p class="subtitle">Create strong, secure passwords instantly using browser cryptography.</p>
+      </header>
+
+      <!-- Password Display Area -->
+      <div class="password-display-wrapper">
+        <div class="password-box">
+          <input type="text" id="password-output" readonly value="Click Generate" aria-label="Generated password" />
+          <div class="display-actions">
+            <button id="visibility-btn" class="icon-btn" title="Toggle Visibility" aria-label="Toggle password visibility">
+              <!-- Eye Icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+            <button id="copy-btn" class="icon-btn" title="Copy to Clipboard" aria-label="Copy password">
+              <!-- Copy Icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="copy-feedback" class="copy-feedback hidden">Copied to clipboard!</div>
+      </div>
+
+      <!-- Password Strength Indicator -->
+      <div class="strength-container">
+        <div class="strength-labels">
+          <span>Strength:</span>
+          <span id="strength-text" class="strength-text">-</span>
+        </div>
+        <div class="strength-meter">
+          <div id="strength-bar" class="strength-bar"></div>
+        </div>
+      </div>
+
+      <!-- Generator Settings Panel -->
+      <div class="settings-panel">
+        <!-- Length Slider -->
+        <div class="setting-group">
+          <div class="slider-header">
+            <label for="length-slider">Password Length</label>
+            <span id="length-value">16</span>
+          </div>
+          <input type="range" id="length-slider" min="8" max="64" value="16" />
+        </div>
+
+        <!-- Checkboxes / Character Options -->
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="include-uppercase" checked />
+            Uppercase Letters (A–Z)
+          </label>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="include-lowercase" checked />
+            Lowercase Letters (a–z)
+          </label>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="include-numbers" checked />
+            Numbers (0–9)
+          </label>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="include-symbols" checked />
+            Symbols (!@#$%^&*)
+          </label>
+        </div>
+
+        <!-- Action Button -->
+        <div class="action-buttons">
+          <button id="generate-btn" class="btn btn-primary">Generate Password</button>
+        </div>
+      </div>
+
+      <!-- Error / Validation Notice -->
+      <div id="error-message" class="error-message hidden">Please select at least one character type!</div>
+
+      <!-- Session Password History Section -->
+      <div class="history-section">
+        <div class="history-header">
+          <h3>Recent Session History</h3>
+          <button id="clear-history-btn" class="btn-link">Clear</button>
+        </div>
+        <ul id="history-list" class="history-list">
+          <li class="empty-history">No recent passwords generated yet.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modular JavaScript Files (Loaded in correct order) -->
+  <script src="js/generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
